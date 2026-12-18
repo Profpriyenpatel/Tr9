@@ -1,0 +1,38 @@
+<script>
+    // Create the array of product prices
+const prices = [1200, 450, 800, 300, 1500, 600];
+
+// 1. Add a new price (950) to the end of the array
+prices.push(950);
+console.log("After push(950):", prices);
+
+// 2. Remove the last price from the array
+const removedPrice = prices.pop();
+console.log("Removed price:", removedPrice);
+console.log("After pop():", prices);
+
+// 3. Check whether the price 800 is present in the array
+const has800 = prices.includes(800);
+
+// 4. Find the first price greater than 1000
+const firstHighPrice = prices.find(price => price > 1000);
+
+// 5. Select only prices greater than or equal to 500
+const selectedPrices = prices.filter(price => price >= 500);
+
+// 6. Create a new array by applying a 10% discount to each selected price
+const discountedPrices = selectedPrices.map(price => price * 0.9);
+
+// 7. Calculate the total of the discounted prices
+let totalAmount = 0;
+discountedPrices.forEach(price => {
+  totalAmount += price;
+});
+
+// 8. Display the remaining results
+console.log("Is 800 present?:", has800);
+console.log("First price > 1000:", firstHighPrice);
+console.log("Selected Prices (>= 500):", selectedPrices);
+console.log("Discounted Prices (10% off):", discountedPrices);
+console.log("Total Discounted Amount:", totalAmount);
+</script>
