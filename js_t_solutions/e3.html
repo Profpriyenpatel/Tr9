@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Input Events Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body{
+    font-family: system-ui;
+    background: rgb(176,190,197);
+    padding: 20px;
+  }
+  .box{
+    margin-bottom: 15px;
+  }
+  input{
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+  }
+  button{
+    padding: 10px 16px;
+    margin-right: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<h3>Text Input Events Demo</h3>
+
+<!-- 1st Text Field -->
+<div class="box">
+  <label>1. Convert to Uppercase (onchange)</label>
+  <input type="text" id="t1" onchange="toUpperCaseText(this)">
+</div>
+
+<!-- 2nd Text Field -->
+<div class="box">
+  <label>2. Focus & Input Events</label>
+  <input type="text" id="t2"
+         onfocus="changeBg(this)"
+         oninput="changeTextColor(this)">
+</div>
+
+<!-- 3rd Text Field -->
+<div class="box">
+  <label>3. Convert to Lowercase (onblur)</label>
+  <input type="text" id="t3" onblur="toLowerCaseText(this)">
+</div>
+
+<!-- Buttons -->
+<div class="box">
+  <button onclick="submitData()">Submit</button>
+  <button onclick="resetForm()">Reset</button>
+</div>
+
+<script>
+/* Convert text to uppercase on change */
+function toUpperCaseText(el){
+  el.value = el.value.toUpperCase();
+}
+
+/* Change background color on focus */
+function changeBg(el){
+  el.style.backgroundColor = "yellow";
+}
+
+/* Change text color while typing */
+function changeTextColor(el){
+  el.style.color = "blue";
+}
+
+/* Convert text to lowercase on blur */
+function toLowerCaseText(el){
+  el.value = el.value.toLowerCase();
+}
+
+/* Submit button logic */
+function submitData(){
+  const v1 = document.getElementById("t1").value;
+  const v2 = document.getElementById("t2").value;
+  const v3 = document.getElementById("t3").value;
+
+  alert(
+    "Submitted Values:\n" +
+    "Field 1: " + v1 + "\n" +
+    "Field 2: " + v2 + "\n" +
+    "Field 3: " + v3
+  );
+}
+
+/* Reset button logic */
+function resetForm(){
+  document.getElementById("t1").value = "";
+  document.getElementById("t2").value = "";
+  document.getElementById("t3").value = "";
+
+  document.getElementById("t2").style.backgroundColor = "";
+  document.getElementById("t2").style.color = "";
+}
+</script>
+
+</body>
+</html>
