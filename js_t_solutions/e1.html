@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dark / Light Mode Toggle</title>
+  <style>
+    .light-mode {
+      background-color: white;
+      color: black;
+    }
+    .dark-mode {
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="theme-toggle">Enable Dark Mode</button>
+  <div class="content light-mode">
+    <h1>My Awesome Page</h1>
+    <p>This is some content to demonstrate the toggle.</p>
+  </div>
+
+  <script>
+    function setupThemeToggle() {
+      // 1. Select the button element and the div element
+      const toggleBtn = document.getElementById("theme-toggle");
+      const contentDiv = document.querySelector(".content");
+
+      // 2. Add a click event listener to the button
+      toggleBtn.addEventListener("click", function () {
+        // 3. Toggle the dark-mode and light-mode classes on the div
+        contentDiv.classList.toggle("dark-mode");
+        contentDiv.classList.toggle("light-mode");
+
+        // 4. Update the button's innerText based on the current theme
+        if (contentDiv.classList.contains("dark-mode")) {
+          toggleBtn.innerText = "Enable Light Mode";
+        } else {
+          toggleBtn.innerText = "Enable Dark Mode";
+        }
+      });
+    }
+
+    // Call the function to activate the toggle
+    setupThemeToggle();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM getElementById & Style</title>
+</head>
+<body>
+    <h1 id="main-title">Hello DOM!</h1>
+
+    <script>
+        function updateTitle() {
+            // 1. Select the h1 element by ID
+            const heading = document.getElementById("main-title");
+
+            // 2. Change text content using innerText
+            heading.innerText = "DOM Manipulation is Fun!";
+
+            // 3. Change text color to green using style property
+            heading.style.color = "green";
+        }
+
+        // Invoke function
+        updateTitle();
+    </script>
+</body>
+</html>

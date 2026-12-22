@@ -1,0 +1,42 @@
+<body>
+    <form id="myForm"
+          style="border: 3px solid black; padding: 20px; width: 350px; background-color: white;"
+          onmouseover="this.style.borderColor='green'"
+          onmouseout="this.style.borderColor='black'"
+          onsubmit="submitForm(event)">
+        
+        <p>
+            <label>Username:</label><br>
+            <input type="text" name="username"
+                   oninput="this.style.color='red'"
+                   onchange="this.style.backgroundColor='yellow'"
+                   required>
+        </p>
+
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email"
+                   oninput="this.style.color='red'"
+                   onchange="this.style.backgroundColor='yellow'"
+                   required>
+        </p>
+
+        <button type="submit">Submit</button>
+        <button type="button" onclick="toggleFormBg()">Toggle Form Background</button>
+    </form>
+
+    <script>
+        function toggleFormBg() {
+            const form = document.getElementById("myForm");
+            if (form.style.backgroundColor === "lightblue") {
+                form.style.backgroundColor = "white";
+            } else {
+                form.style.backgroundColor = "lightblue";
+            }
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            alert("Form submitted successfully!");
+        }
+    </script>
