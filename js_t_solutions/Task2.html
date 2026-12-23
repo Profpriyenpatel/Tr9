@@ -1,0 +1,37 @@
+<script>
+const students = [
+  { name: "test", FSD: "2" },
+  { name: "nisha", FSD:"2"  },   
+  { name: "megha", FSD:"2" }
+];
+    function gradeStudents(students) {
+  let summary = "";
+  for (let student of students) {
+    let marks = prompt(`Enter FSD marks for ${student.name}:`);
+    // validation
+    if (marks === "" || isNaN(marks)) {
+      alert("Invalid grade. Please enter a number.");
+      continue;
+    }
+//     // update FSD marks
+    student.FSD = Number(marks);
+    // build summary WITHOUT +=
+    summary = summary + `${student.name}: ${student.FSD}\n`;
+  }
+  //Re-ask Mark
+// for (let student of students) {
+//   let marks;
+//   while (true) {
+//     marks = prompt(`Enter FSD marks for ${student.name}:`);
+//     if (marks !== "" && !isNaN(marks)) break;
+//     alert("Invalid grade. Please enter a number.");
+//   }
+//   student.FSD = Number(marks);
+//   summary += `${student.name}: ${student.FSD}\n`;
+// }
+  // final output
+  alert(`FSD Marks Summary:\n${summary}`);
+}
+gradeStudents(students);
+</script>
+Displaying Task 2.html.
