@@ -1,0 +1,36 @@
+<form onsubmit="validate(event)">
+  Username: <input type="text" id="user"><br><br>
+  Password: <input type="password" id="pass"><br><br>
+  <input type="submit" value="Login">
+</form>
+
+
+<script>
+function validate(e) {
+  e.preventDefault();
+  var u = document.getElementById("user").value;
+  var p = document.getElementById("pass").value;
+
+
+  // Username: minimum 6 characters, only letters and _
+  var userRegex = /^[A-Za-z_]{6,}$/;
+  if (!userRegex.test(u)) {
+    alert("Username must be at least 6 characters and contain only letters or _");
+  }
+
+
+  // Password length: 8 to 12 characters
+  else if (p.length < 8 || p.length > 12) {
+    alert("Password must be 8 to 12 characters");
+  }
+
+
+  // Password: at least one digit and one special character (*,#,_)
+  else if (!/[0-9]/.test(p) || !/[*#_]/.test(p)) {
+    alert("Password must contain at least one digit and one special character (*,#,_)"); 
+  }
+  else{
+  alert("Login Successful");
+  }
+}
+</script>
