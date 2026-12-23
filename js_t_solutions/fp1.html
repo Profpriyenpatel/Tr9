@@ -1,0 +1,32 @@
+<form onsubmit="validate(event)">
+  Username: <input type="text" id="user"><br><br>
+  Password: <input type="password" id="pass"><br><br>
+  <input type="submit" value="Login">
+</form>
+
+
+<script>
+function validate(e) {
+    e.preventDefault();
+  var u = document.getElementById("user").value;
+  var p = document.getElementById("pass").value;
+  // Username should NOT start with _, @, or number
+  var userRegex = /^[^_@0-9]/;
+   // Password length 6–12
+  var passRegex = /^[A-Za-z0-9@$#!*]{6,12}$/;
+  // Blank check
+  if (u === "" || p === "") {
+    alert("Fields cannot be blank");
+  }
+  else if (!userRegex.test(u)) {
+    alert("Username should not start with _, @ or number");
+  }
+  else if (!passRegex.test(p)) {
+    alert("Password must be 6 to 12 characters");
+  }
+  else{
+  alert("Login Successful");
+  }
+ 
+}
+</script>
