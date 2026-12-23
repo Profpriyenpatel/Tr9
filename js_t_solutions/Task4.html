@@ -1,0 +1,24 @@
+<script>
+ 
+  // Welcome message
+  alert("Welcome User");
+  // Ask user if they want to continue
+  let choice = confirm("Do you want to continue?");
+  if (choice === true) {
+    // Ask for name
+    let name = prompt("Enter your name:");
+    // Display greeting
+    alert("Hello " + name);
+    // Ask for age
+    let age = prompt("Enter your age:");
+    // Check age condition
+    if (age >= 18) {
+      alert("You are an adult!");
+    } else {
+      alert("You are a minor!");
+    }
+  } else {
+    // If Cancel is clicked
+    alert("Goodbye");
+  }
+</script>
