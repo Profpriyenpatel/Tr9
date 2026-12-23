@@ -1,0 +1,33 @@
+<script>
+function registerUser() {
+  let username;
+  // 1. Ask for username until valid
+ while (
+  username === null ||
+  username === undefined ||
+  username.trim() === "" ||
+  username.trim().toLowerCase() === "null"
+) {
+  username = prompt("Enter username:");
+}
+  let password;
+  // 2. Ask for password until length >= 8
+  while (password === undefined || password === null || password.length < 8) {
+    password = prompt("Enter password (minimum 8 characters):");
+  }
+  // 3. Confirmation
+  let confirmRegister = confirm(
+    "Are you sure you want to register with this username and password?"
+  );
+  // 4. If Cancel clicked
+  if (confirmRegister === false) {
+    alert("Registration canceled.");
+    return;
+  }
+  // 5. If OK clicked
+  alert(`Registration successful!
+Username: ${username}
+Password: ${password}`);
+}
+registerUser();
+</script>
