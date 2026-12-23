@@ -1,0 +1,32 @@
+<form onsubmit="validate(event)">
+  Username: <input type="text" id="user"><br><br>
+  Password: <input type="password" id="pass"><br><br>
+  Email: <input type="text" id="email"><br><br>
+  <input type="submit" value="Register">
+</form>
+
+
+<script>
+function validate(e) {
+  e.preventDefault();
+  var u = document.getElementById("user").value;
+  var p = document.getElementById("pass").value;
+  var e = document.getElementById("email").value;
+  // Username: 5–10 chars, should not start with special character
+  var userRegex = /^[A-Za-z][A-Za-z0-9]{4,9}$/;
+  var emailRegex = /^\w+@\w+\.\w{2,3}$/;
+ 
+  if (!userRegex.test(u)) {
+    alert("Username must be 5–10 chars and not start with special character");
+  }
+  // Password: at least one digit and one special character
+  else if (!/[0-9]/.test(p) || !/[^A-Za-z0-9]/.test(p)) {
+    alert("Password must contain a digit and a special character");
+  }
+  // Email validation
+  else if (!emailRegex.test(e)) {
+    alert("Invalid email format");  
+  }
+  else{alert("Registration Successful");}
+}
+</script>
