@@ -1,0 +1,27 @@
+<body id="bd">
+<h1 onmouseover="fun(this)" onmouseout="fun2(this)">Hello</h1>
+<input type="submit" value="Find Time" onclick="fun3(this)"/>
+<p id="demo"></p>
+<input type="submit" value="red" onclick="fun4()"/>
+<input type="submit" value="green" onclick="fun5()"/>
+<script type="text/javascript">
+function fun(id){
+id.style.color = "yellow";
+}
+function fun2(id){
+id.style.color = "black";
+}
+function fun3(id){
+d = new Date();
+document.getElementById("demo").innerHTML = d;
+}
+function fun4(){
+id=document.getElementById("bd");
+id.bgColor = "red";
+}
+function fun5(){
+id=document.getElementById("bd");
+id.bgColor = "green";
+}
+</script>
+</body>
