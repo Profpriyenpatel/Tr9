@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task6</title>
+</head>
+<body>
+
+    <form      id="verifyForm"      onmouseover="changeBorder('5px solid gray')"
+      onmouseout="changeBorder('5px solid black')" height="auto" width="150px"    >
+      <label>Employee ID:</label><br />
+      <input type="text" id="empId" oninput="checkNumeric()" /><br />
+
+      <label>Department Name:</label><br />
+      <input type="text" id="dept" onchange="changeDeptBg()" /><br />
+
+      <button type="submit">Verify</button>
+      <button type="button" onclick="clearFields()">Clear Fields</button>
+      <button type="button" onclick="toggleBg()">Toggle Background</button>
+    </form>
+    <script>
+      function checkNumeric() {
+        let empId = document.getElementById("empId");
+        let isNumeric = true;
+        for (let ch of empId.value) {
+          if (ch < "0" || ch > "9") {
+            isNumeric = false;
+            break;
+          }        }
+        empId.style.color = isNumeric ? "black" : "red";      }
+      function changeDeptBg() {
+        document.getElementById("dept").style.backgroundColor = "lightyellow";
+      }
+
+      function changeBorder(color) {
+        document.getElementById("verifyForm").style.border= color;
+      }
+
+      function clearFields() {
+        document.getElementById("empId").value = "";
+        document.getElementById("dept").value = "";
+        document.getElementById("empId").style.color = "black";
+        document.getElementById("dept").style.backgroundColor = "white";
+      }
+
+      function toggleBg() {
+        let form = document.getElementById("verifyForm");
+
+        form.style.backgroundColor =
+          form.style.backgroundColor === "lightblue" ? "white" : "lightblue";
+      }
+    </script> 
+
+</body>
+</html>
