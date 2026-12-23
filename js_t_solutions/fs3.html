@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Events</title>
+  <script>
+    function submitForm(e) { e.preventDefault(); alert('Form submitted'); }
+    function focusUsername(el) { el.style.backgroundColor = 'pink'; }
+    function changeField(el) { el.style.backgroundColor = 'yellow'; }
+    function inputField(el) { el.style.color = 'red'; }
+  </script>
+</head>
+<body>
+  <form onsubmit="submitForm(event)">
+    Username:
+    <input type="text" name="username" onfocus="focusUsername(this)" onchange="changeField(this)" oninput="inputField(this)">
+    <br><br>
+
+
+    Email:
+    <input type="email" name="email" onchange="changeField(this)" oninput="inputField(this)">
+    <br><br>
+
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
